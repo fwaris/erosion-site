@@ -1,0 +1,895 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Use Erosion to build native iOS and Android screens, state, and navigation in Rust.">
+      
+      
+      
+        <link rel="canonical" href="https://fwaris.github.io/erosion-site/plugin-controls.html">
+      
+      
+        <link rel="prev" href="native-plugins.html">
+      
+      
+        <link rel="next" href="samples.html">
+      
+      
+      <link rel="icon" href="assets/brand/erosion-mark.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.22">
+    
+    
+      
+        <title>Plugin controls - Erosion</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.84d31ad4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="assets/brand/palette.css">
+    
+      <link rel="stylesheet" href="assets/erosion.css">
+    
+      <link rel="stylesheet" href="assets/sidebar.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#add-a-control-to-an-erosion-app" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Erosion" class="md-header__button md-logo" aria-label="Erosion" data-md-component="logo">
+      
+  <img src="assets/brand/erosion-mark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Erosion
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Plugin controls
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+  
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Erosion" class="md-nav__button md-logo" aria-label="Erosion" data-md-component="logo">
+      
+  <img src="assets/brand/erosion-mark.svg" alt="logo">
+
+    </a>
+    Erosion
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Documentation
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Documentation
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="getting-started.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Getting started
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="screens.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Screens and state
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="styling.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Layout and styling
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="charts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Charts with Plotters
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="navigation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Navigation and effects
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="devices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Device capabilities
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="native-plugins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Native plugins
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Plugin controls
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="plugin-controls.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Plugin controls
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#try-the-controls-in-gallery" class="md-nav__link">
+    <span class="md-ellipsis">
+      Try the controls in Gallery
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-a-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Write a plugin
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#embed-a-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      Embed a document
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="samples.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sample applications
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="brand.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Brand kit
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="field-catch-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Field Catch support
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="field-catch-privacy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Field Catch privacy policy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="field-catch-eula.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Field Catch player terms
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#try-the-controls-in-gallery" class="md-nav__link">
+    <span class="md-ellipsis">
+      Try the controls in Gallery
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-a-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Write a plugin
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#embed-a-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      Embed a document
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+  
+    <nav class="erosion-compact-nav" aria-label="Site navigation">
+      <ul>
+        
+          <li>
+            
+              <a href="index.html">Home</a>
+            
+          </li>
+        
+          <li>
+            
+              <strong>Documentation</strong>
+              <ul>
+          <li>
+            
+              <a href="getting-started.html">Getting started</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="screens.html">Screens and state</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="styling.html">Layout and styling</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="charts.html">Charts with Plotters</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="navigation.html">Navigation and effects</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="devices.html">Device capabilities</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="native-plugins.html">Native plugins</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="plugin-controls.html" aria-current="page">Plugin controls</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="samples.html">Sample applications</a>
+            
+          </li>
+        </ul>
+            
+          </li>
+        
+          <li>
+            
+              <a href="brand.html">Brand kit</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="field-catch-support.html">Field Catch support</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="field-catch-privacy.html">Field Catch privacy policy</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="field-catch-eula.html">Field Catch player terms</a>
+            
+          </li>
+        
+      </ul>
+    </nav>
+  
+
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="add-a-control-to-an-erosion-app">Add a control to an Erosion app<a class="headerlink" href="#add-a-control-to-an-erosion-app" title="Permanent link">&para;</a></h1>
+<p>Start with a Rust component when the pieces you need already exist. A function can return a button row, a card, or a whole screen. Its buttons emit the same messages as controls declared directly in the parent view. Reach for a native control plugin when the feature needs a platform view, native gestures, or rendering behavior that those components cannot provide.</p>
+<h2 id="try-the-controls-in-gallery">Try the controls in Gallery<a class="headerlink" href="#try-the-controls-in-gallery" title="Permanent link">&para;</a></h2>
+<p>Open <strong>Plugin controls</strong>. In <strong>Carousel</strong>, tap <strong>Buy boots</strong>, then swipe across the bordered slide to open the sizing guide. The next slide follows your finger into view. Release after a short, slow drag to return to the current slide, or swipe farther to change slides. The arrows beside the page count also change slides. Reordering the slides keeps the selected slide by its ID. Removing it selects the first remaining slide. The guide itself is an embedded WebView. The equipment manual under <strong>WebView</strong> lets you scroll a document and increment a Rust counter while the document stays open.</p>
+<p><img src="assets/gallery-carousel.webp" width="340" alt="Field boots slide in the Android dark theme, with a Buy boots button and page arrows"></p>
+<p>The carousel reserves a fixed height as you swipe between text, buttons, and a WebView. Its viewport provides the gap between each slide and the rounded border. Inside the sizing guide, HTML padding controls the space around the words. For Erosion controls, use the Rust margin, padding, and border modifiers. <a href="screens.html#space-inside-and-around-a-control">Style a control</a></p>
+<p>A standalone app adds <code>erosion-carousel</code> and <code>erosion-webview</code> as direct dependencies at its Erosion revision and lists their package names in <code>package.metadata.erosion.plugins</code>. Use the same list for operations, subscriptions, and controls. The app’s regular launch scripts generate the bindings and compile the plugin sources on each platform. <a href="native-plugins.html#use-a-library">Plugin setup</a></p>
+<div class="highlight"><pre><span></span><code><span class="n">carousel</span><span class="p">(</span><span class="s">"products"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">selected</span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">selected</span><span class="p">.</span><span class="n">clone</span><span class="p">())</span>
+<span class="w">    </span><span class="p">.</span><span class="n">on_selection_changed</span><span class="p">(</span><span class="n">Msg</span><span class="p">::</span><span class="n">Selected</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">slide</span><span class="p">(</span><span class="s">"boots"</span><span class="p">,</span><span class="w"> </span><span class="n">button</span><span class="p">(</span><span class="s">"buy-boots"</span><span class="p">,</span><span class="w"> </span><span class="s">"Buy boots"</span><span class="p">).</span><span class="n">on_press</span><span class="p">(</span><span class="n">Msg</span><span class="p">::</span><span class="n">Buy</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="n">slide</span><span class="p">(</span><span class="s">"gloves"</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">(</span><span class="s">"gloves-label"</span><span class="p">,</span><span class="w"> </span><span class="s">"Field gloves"</span><span class="p">,</span><span class="w"> </span><span class="n">Role</span><span class="p">::</span><span class="n">Body</span><span class="p">))</span>
+</code></pre></div>
+<p>Store the selected ID in the model when you receive <code>Msg::Selected(String)</code>. Swiping and the accessible Previous and Next buttons request the same change. Give each slide a stable ID and each interactive child a stable key. Slide contents stay mounted while you move between slides. A removed slide’s native resources are released.</p>
+<h2 id="write-a-plugin">Write a plugin<a class="headerlink" href="#write-a-plugin" title="Permanent link">&para;</a></h2>
+<p>The carousel manifest declares a versioned contract in TOML. Its props describe the selected slide, its event carries a slide ID, and <code>children = true</code> allows it to host Erosion subtrees. The WebView contract declares a leaf. A package can also include its existing one-shot or subscription entry alongside its control factories.</p>
+<div class="highlight"><pre><span></span><code><span class="k">[[package.metadata.erosion.plugin.controls]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"carousel"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="n">children</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="n">android</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"dev.erosion.carousel.CarouselPlugin"</span>
+<span class="n">ios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"CarouselPlugin"</span>
+<span class="k">[package.metadata.erosion.plugin.controls.props]</span>
+<span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"string?"</span>
+<span class="k">[package.metadata.erosion.plugin.controls.events]</span>
+<span class="n">SelectionChanged</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"string"</span>
+</code></pre></div>
+<ol>
+<li>Declare your library ID and source directories under <code>package.metadata.erosion.plugin</code>. Add one <code>[[package.metadata.erosion.plugin.controls]]</code> entry per control. Give each control a name, positive version, child policy, Java factory class, and Swift factory type. Declare the <code>props</code> and <code>events</code> tables. Values can use <code>string</code>, <code>bool</code>, <code>i32</code>, <code>i64</code>, <code>f32</code>, <code>f64</code>, named records and enums, lists (<code>string[]</code>), or optional values (<code>string?</code>).</li>
+<li>Add <code>erosion-build</code> as a build dependency. Call <code>erosion_build::generate_controls()</code> from the plugin’s <code>build.rs</code>. Include the resulting Rust file from <code>OUT_DIR</code> and wrap its props and event enum in a builder. Implement <code>Append&lt;ViewNode&lt;Msg&gt;&gt;</code> to use the builder inside <code>view!</code>. The generated contract determines the types accepted by <code>plugin_control</code> and whether <code>plugin_children</code> is available.</li>
+<li>Implement a native factory for each platform. Implement the generated Java <code>TypedFactory</code> or Swift <code>…BindingsFactory</code>. Its <code>makeControl</code> method receives a typed event sender and creates one native view per mount. Implement the generated Java <code>TypedMount</code> and Swift <code>…BindingsMount</code> interfaces to receive decoded props. Use the generated event sender for callbacks. For a container, arrange the supplied keyed slot views. Erosion creates and updates the controls within each slot.</li>
+<li>Keep view construction, prop updates, and disposal separate. Apply changed props without emitting user gestures. Release delegates, tasks, and listeners on disposal. A sink belongs to its specific mount. Callbacks queued by a removed view cannot target a replacement that happens to reuse its key.</li>
+</ol>
+<h2 id="embed-a-document">Embed a document<a class="headerlink" href="#embed-a-document" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">web_view</span><span class="p">(</span><span class="s">"help"</span><span class="p">,</span><span class="w"> </span><span class="n">Page</span><span class="p">::</span><span class="n">html</span><span class="p">(</span><span class="fm">include_str!</span><span class="p">(</span><span class="s">"help.html"</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">.</span><span class="n">on_loaded</span><span class="p">(</span><span class="n">Msg</span><span class="p">::</span><span class="n">HelpLoaded</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">on_load_failed</span><span class="p">(</span><span class="n">Msg</span><span class="p">::</span><span class="n">HelpFailed</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">on_blocked</span><span class="p">(</span><span class="n">Msg</span><span class="p">::</span><span class="n">LinkBlocked</span><span class="p">)</span>
+</code></pre></div>
+<p>Use <code>Page::https(url)</code> and <code>.allowed_origins(vec!["https://docs.example.com".into()])</code> for a remote document. Android apps that fetch remote pages must declare the Internet permission. The provider checks top-level destinations and redirects against the allowed HTTPS origins. JavaScript is disabled. Bundled HTML works offline.</p>
+<p>The app chooses the requested document. The native instance retains its scroll position when an unrelated model value changes. Replacing the control’s key or removing it ends that lifetime. Use a native subscription for an observer whose lifetime the model should control independently of a mounted view. <a href="native-plugins.html#watch-a-native-source">Subscriptions and ownership</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": ".", "features": ["navigation.sections", "content.code.copy"], "search": "assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  </body>
+</html>

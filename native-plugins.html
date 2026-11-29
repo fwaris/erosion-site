@@ -16,7 +16,7 @@
         <link rel="prev" href="devices.html">
       
       
-        <link rel="next" href="samples.html">
+        <link rel="next" href="plugin-controls.html">
       
       
       <link rel="icon" href="assets/brand/erosion-mark.svg">
@@ -533,6 +533,29 @@
   
   
     <li class="md-nav__item">
+      <a href="plugin-controls.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Plugin controls
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="samples.html" class="md-nav__link">
         
   
@@ -802,6 +825,12 @@
         
           <li>
             
+              <a href="plugin-controls.html">Plugin controls</a>
+            
+          </li>
+        
+          <li>
+            
               <a href="samples.html">Sample applications</a>
             
           </li>
@@ -847,6 +876,7 @@
 
 <h1 id="native-plugins">Native plugins<a class="headerlink" href="#native-plugins" title="Permanent link">&para;</a></h1>
 <p>A native capability library adds an operation to a generated app. The app calls a Rust function and receives a result through its ordinary update loop. The library supplies the Java and Swift implementations. <strong>Controls Gallery → Device utilities → Choose a contact</strong> uses this path to display the name of one selected contact.</p>
+<p>For an embedded view such as a carousel or WebView, use a control factory in the same plugin package. Erosion mounts the view, reconciles its keyed children, and disposes its callbacks when it leaves the tree. <a href="plugin-controls.html">Add a control to an app</a></p>
 <h2 id="use-a-library">Use a library<a class="headerlink" href="#use-a-library" title="Permanent link">&para;</a></h2>
 <p>In your app’s <code>Cargo.toml</code>, add the plugin under the existing dependencies table. Copy the Git URL and revision from your app’s <code>erosion-ui</code> entry for the two libraries shipped in the Erosion repository. List each plugin you want to compile under the app package’s metadata. Run <code>cargo check</code> to resolve the added dependency, then commit both <code>Cargo.toml</code> and <code>Cargo.lock</code>. Teammates can build with the usual locked scripts.</p>
 <div class="highlight"><pre><span></span><code><span class="k">[dependencies]</span>

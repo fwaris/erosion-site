@@ -403,6 +403,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Choose an authoring style">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#space-inside-and-around-a-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      Space inside and around a control
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -546,6 +561,29 @@
   
   <span class="md-ellipsis">
     Native plugins
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="plugin-controls.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Plugin controls
     
   </span>
   
@@ -767,6 +805,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Choose an authoring style">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#space-inside-and-around-a-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      Space inside and around a control
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -857,6 +910,12 @@
           <li>
             
               <a href="native-plugins.html">Native plugins</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="plugin-controls.html">Plugin controls</a>
             
           </li>
         
@@ -1005,6 +1064,36 @@
 </code></pre></div>
 <p>Here <code>Msg::TitleChanged(String)</code> carries the new text into the app. A keyboard submit can send the same <code>Msg::Save</code> as the button. For a list, give each item a persistent ID and use <code>.on_pick(...)</code> to receive it. That way the same item opens after the user sorts or filters the list.</p>
 <h2 id="choose-an-authoring-style">Choose an authoring style<a class="headerlink" href="#choose-an-authoring-style" title="Permanent link">&para;</a></h2>
+<h3 id="space-inside-and-around-a-control">Space inside and around a control<a class="headerlink" href="#space-inside-and-around-a-control" title="Permanent link">&para;</a></h3>
+<p>Use padding to move content away from its own border. Use margin to leave space outside that border. The parent still applies its normal sibling spacing, so two adjacent margins and the parent gap add together. Values are nonnegative Android dp or iOS points.</p>
+<table>
+<thead>
+<tr>
+<th>Rust shorthand</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.padding(12)</code></td>
+<td>12 on all four edges</td>
+</tr>
+<tr>
+<td><code>.margin((16, 8))</code></td>
+<td>16 horizontally, 8 vertically</td>
+</tr>
+<tr>
+<td><code>.padding((4, 12, 8, 16))</code></td>
+<td>Top, end, bottom, start</td>
+</tr>
+<tr>
+<td><code>.margin(Insets { bottom: 12, ..Default::default() })</code></td>
+<td>Only the bottom edge</td>
+</tr>
+</tbody>
+</table>
+<p>Both modifiers accept all four forms. Import <code>Insets</code> from <code>erosion_ui::design</code> and <code>ViewModifiers</code> from <code>erosion_ui::widgets</code>. Start and end follow the reading direction. The first argument to a screen’s <code>content_layout</code> accepts the same forms.</p>
+<p>For a card, use <code>.background(colors).rounded(12).border(1, outline)</code>, where each color is a <code>SurfaceColor { light: "#…", dark: "#…" }</code> with valid hex colors for the two appearances. Set a row or column’s sibling gap with <code>.spacing(8)</code>. The <strong>Row and column</strong> example in Gallery’s Layout exhibit uses an asymmetric inset inside a rounded outline. An embedded WebView’s document still controls the space around its HTML text.</p>
 <p>Widget functions and chainable modifiers cover common controls. Use <code>Control</code> variants directly for more specialized declarations. The optional <code>ui!</code> macro constructs the same keyed nodes:</p>
 <div class="highlight"><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="n">erosion_ui</span><span class="p">::{</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">widgets</span><span class="p">::</span><span class="n">button</span><span class="p">};</span>
 <span class="kd">let</span><span class="w"> </span><span class="n">form</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ui</span><span class="o">!</span><span class="p">(</span><span class="s">"form"</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Column</span><span class="w"> </span><span class="p">[</span>
