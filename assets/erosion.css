@@ -54,7 +54,6 @@ body:has(.erosion-home) {background:var(--paper)}
 .erosion-guides {padding:2rem 2.3rem 3rem}
 .erosion-guides>div {display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:1.4rem}
 .erosion-guides a {border-top:2px solid #9daea6;padding:.8rem 0}.erosion-guides span {font-weight:650}.erosion-guides p {font-size:.82rem}
-@media(min-width:76.25em){.md-main__inner:has(.erosion-home) .md-sidebar{display:none}}
 @media(max-width:800px){.erosion-hero,.erosion-build {grid-template-columns:1fr;padding:1.8rem 1rem;gap:1.2rem}.erosion-hero h1 br{display:none}.erosion-hero h1 em:before{content:" "}.erosion-stage{height:21rem}.erosion-guides{padding:1.5rem 1rem}.erosion-guides>div{grid-template-columns:1fr;gap:.2rem}.erosion-actions{margin-bottom:.3rem}}
 .erosion-brand-footer {border-top:1px solid #cbd2c7;padding:1rem 2.3rem;font-size:.77rem;color:var(--rust)}
 .brand-pair,.brand-swatches {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1.3rem 0}
