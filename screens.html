@@ -927,7 +927,7 @@
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="where-messages-come-from">Where messages come from<a class="headerlink" href="#where-messages-come-from" title="Permanent link">&para;</a></h3>
-<p>For the counter, every change begins with a tap. Other screens can change while the user’s hands are off the phone. Gallery also needs to know when the OS finishes a clipboard request and when the user presses Back. It implements <code>DeclarativeApp</code> and registers an <code>AppAdapter::new(app)</code> in its native factory. The adapter keeps a <code>MountedView</code> for that app instance and dispatches each input once.</p>
+<p>For the counter, every change begins with a tap. Other screens can change while the user’s hands are off the phone. Gallery also needs to know when the OS finishes a clipboard request and when the user presses Back. It implements <code>ErosionApp</code> and registers an <code>AppAdapter::new(app)</code> in its native factory. The adapter keeps a <code>MountedView</code> for that app instance and dispatches each input once.</p>
 <table>
 <thead>
 <tr>

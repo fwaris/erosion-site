@@ -766,7 +766,7 @@
 </table>
 <p>Gradle merges permissions for enabled capabilities and installs a private FileProvider for the camera and share sheet. Android map-enabled samples use MapLibre by default. Field Catch can select Google Maps at build time when the build machine has a key in <code>~/.config/erosion/android_map_key.txt</code>. iOS uses system MapKit. A map of saved pins works with location access denied. Device permission prompts occur when the user invokes the feature.</p>
 <h2 id="issue-requests">Issue requests<a class="headerlink" href="#issue-requests" title="Permanent link">&para;</a></h2>
-<p>Keep an increasing request ID in the app model. Push an <code>Effect::Capability { id, request }</code> into the app's effects queue and handle <code>HostEvent::CapabilityResult { id, outcome }</code> in <code>DeclarativeApp::on_host_event</code>. Compare the ID with the operation you are expecting. Store the ID with its owning model data until completion or abandonment. Cancel with <code>Effect::CancelCapability { id }</code>. Camera, picker, and share UI can move the app out of the foreground while an operation is pending.</p>
+<p>Keep an increasing request ID in the app model. Push an <code>Effect::Capability { id, request }</code> into the app's effects queue and handle <code>HostEvent::CapabilityResult { id, outcome }</code> in <code>ErosionApp::on_host_event</code>. Compare the ID with the operation you are expecting. Store the ID with its owning model data until completion or abandonment. Cancel with <code>Effect::CancelCapability { id }</code>. Camera, picker, and share UI can move the app out of the foreground while an operation is pending.</p>
 <table>
 <thead>
 <tr>
