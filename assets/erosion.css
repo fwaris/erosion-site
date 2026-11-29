@@ -66,3 +66,9 @@ body:has(.erosion-home) {background:var(--paper)}
 .brand-swatches i {display:block;height:3rem;border-radius:.25rem;border:1px solid #0002}
 .brand-swatches code {width:fit-content}
 @media(max-width:550px){.brand-pair{grid-template-columns:1fr}}
+
+.erosion-chart-feature {background:var(--erosion-shale)}
+.erosion-chart-demo {margin:0;min-width:0;max-width:27rem;background:var(--paper);border:1px solid #bccbbb;border-radius:.65rem;overflow:hidden}
+.erosion-chart-demo img {display:block;width:100%;height:auto}
+.erosion-chart-demo figcaption {display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .8rem;font-size:.72rem}
+.erosion-chart-demo button {cursor:pointer;color:var(--rust);font:inherit;font-weight:650;text-decoration:underline}

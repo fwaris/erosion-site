@@ -550,7 +550,7 @@
       <img class="erosion-wordmark" src="assets/brand/erosion-logo-light.svg" alt="Erosion">
       <h1>Build native mobile apps <br><span class="erosion-language"><em>in Rust.</em><img src="assets/brand/rust-logo.svg" alt=""></span></h1>
       <p class="erosion-lede">Write a screen once in Rust. Erosion renders it with UIKit on iPhone and Android Views on Android. Your app lives in its own repository, with its own model, controls, and rules.</p>
-      <div class="erosion-actions"><a class="erosion-primary" href="getting-started.html">Create an app <span aria-hidden="true">↗</span></a><a href="samples.html">Explore the samples <span aria-hidden="true">→</span></a></div>
+      <div class="erosion-actions"><a class="erosion-primary" href="getting-started.html">Create an app <span aria-hidden="true">↗</span></a><a href="samples.html">Explore the samples <span aria-hidden="true">→</span></a><a href="#live-charts">See live charts <span aria-hidden="true">↓</span></a></div>
     </div>
     <figure class="erosion-preview">
       <div class="erosion-stage"><div class="erosion-handset"><img id="erosion-screen" src="assets/gallery-layout.webp" alt="Controls Gallery on Android showing rows, columns, wrapping, and overlapping panels"></div></div>
@@ -587,6 +587,17 @@
       </figcaption>
     </figure>
   </section>
+  <section class="erosion-build erosion-chart-feature" aria-labelledby="live-charts">
+    <div><h2 id="live-charts">Live charts with Plotters</h2>
+      <p>Watch Live Monitor plot a simulated stock price on Android. Each quote adds a point to the line. In the app, tap the plot to inspect a price while the next quotes come in.</p>
+      <p>The Gallery also draws rainfall, wind speeds and temperature ranges in 14 static examples. Each uses ordinary Plotters code inside an Erosion canvas.</p>
+      <a class="erosion-link" href="charts.html">Build a chart with Plotters →</a>
+    </div>
+    <figure class="erosion-chart-demo">
+      <img id="chart-demo" src="assets/gallery-live-chart-poster.png" data-animation="assets/gallery-live-chart.gif" width="640" height="546" alt="ALDR price history with a time axis, price range and latest quote">
+      <figcaption>Live Monitor on Android <button id="chart-playback" type="button" hidden>Play animation</button><noscript><a href="assets/gallery-live-chart.gif">Play GIF</a></noscript></figcaption>
+    </figure>
+  </section>
   <section class="erosion-build">
     <div><h2>From a tap to a screen update</h2>
     <p>Tap Increment and the host sends the press to Rust. Erosion resolves the button’s binding to <code>Msg::Increment</code>. Your update function changes the count, and the host displays the new value.</p>
@@ -600,7 +611,6 @@
     </figure>
   </section>
   <section class="erosion-guides" aria-labelledby="guides"><h2 id="guides">Inside the framework</h2><div>
-    <a href="charts.html"><span>Charts with Plotters ↗</span><p>Draw a weather chart or let a reader explore live prices by touch.</p></a>
     <a href="styling.html"><span>Layout &amp; styling ↗</span><p>Wrap controls, adapt to wider screens, and share light and dark themes.</p></a>
     <a href="navigation.html"><span>Routes &amp; effects ↗</span><p>Follow an editor draft through Save and Back, then see how a Rust worker updates a live dashboard.</p></a>
     <a href="devices.html"><span>Device capabilities ↗</span><p>Capture photos, record memos, and put saved places on an interactive map.</p></a>

@@ -22,3 +22,16 @@ choices.addEventListener("click", event => {
     screen.alt = selected.dataset.alt;
   }
 });
+
+const demo = document.getElementById("chart-demo");
+const playback = document.getElementById("chart-playback");
+const poster = demo.src;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function playChart(playing) {
+  demo.src = playing ? demo.dataset.animation : poster;
+  playback.textContent = playing ? "Stop animation" : "Play animation";
+}
+playback.hidden = false;
+playChart(!reducedMotion.matches);
+playback.addEventListener("click", () => playChart(demo.src === poster));
+reducedMotion.addEventListener("change", () => playChart(!reducedMotion.matches));
