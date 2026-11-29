@@ -504,6 +504,29 @@
   
   
     <li class="md-nav__item">
+      <a href="native-plugins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Native plugins
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="samples.html" class="md-nav__link">
         
   
@@ -761,6 +784,12 @@
         
           <li>
             
+              <a href="native-plugins.html">Native plugins</a>
+            
+          </li>
+        
+          <li>
+            
               <a href="samples.html">Sample applications</a>
             
           </li>
@@ -866,6 +895,7 @@
 <h3 id="pause-leave-and-come-back">Pause, leave, and come back<a class="headerlink" href="#pause-leave-and-come-back" title="Permanent link">&para;</a></h3>
 <p>Tap <strong>Pause feed</strong>. The prices stay on screen because the route still owns the dashboard model. The app drops a separate cancellation handle, which wakes the worker and ends its loop. Resume starts another worker from the displayed prices. Putting the app in the background also stops the feed. On returning, a paused dashboard stays paused. Back closes the route altogether, so the next visit starts at zero batches.</p>
 <p>There’s a small race worth testing in your own app. A worker could queue one last batch just before the user taps Pause. By the time the phone delivers it, the user may already have tapped Resume. Live monitor gives each run an ID and checks it in <code>Dashboard::receive</code>. Only a batch from the current run can change the displayed prices. If the native host is recreated, Erosion closes the old sender before calling <code>on_detach</code>. The next <code>on_attach</code> supplies a fresh sender.</p>
+<p>For a native producer such as a battery or location observer, the host owns registration, queues the updates, and releases the OS observer at cancellation or detach. The app maps each reading to its own message with <code>commands.subscribe</code>. <a href="native-plugins.html#watch-a-native-source">Native subscriptions</a></p>
 <h2 id="request-a-native-operation">Request a native operation<a class="headerlink" href="#request-a-native-operation" title="Permanent link">&para;</a></h2>
 <p>The app queues effects and drains them in <code>effects()</code>. Assign a fresh request ID for each operation and store it with the domain data that will receive the result. A save can update an item while its editor is closed. Reopening the editor renders the saved value. If leaving should abandon an operation, clear the pending request in update and issue <code>Effect::CancelCapability { id }</code> to stop the native work.</p>
 <div class="highlight"><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="n">erosion_ui</span><span class="p">::{</span><span class="n">capabilities</span><span class="p">::</span><span class="n">Operation</span><span class="p">,</span><span class="w"> </span><span class="n">runtime</span><span class="p">::</span><span class="n">Effect</span><span class="p">};</span>

@@ -1,0 +1,987 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Use Erosion to build native iOS and Android screens, state, and navigation in Rust.">
+      
+      
+      
+        <link rel="canonical" href="https://fwaris.github.io/erosion-site/native-plugins.html">
+      
+      
+        <link rel="prev" href="devices.html">
+      
+      
+        <link rel="next" href="samples.html">
+      
+      
+      <link rel="icon" href="assets/brand/erosion-mark.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.22">
+    
+    
+      
+        <title>Native plugins - Erosion</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.84d31ad4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="assets/brand/palette.css">
+    
+      <link rel="stylesheet" href="assets/erosion.css">
+    
+      <link rel="stylesheet" href="assets/sidebar.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#native-plugins" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Erosion" class="md-header__button md-logo" aria-label="Erosion" data-md-component="logo">
+      
+  <img src="assets/brand/erosion-mark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Erosion
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Native plugins
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+  
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Erosion" class="md-nav__button md-logo" aria-label="Erosion" data-md-component="logo">
+      
+  <img src="assets/brand/erosion-mark.svg" alt="logo">
+
+    </a>
+    Erosion
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Documentation
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Documentation
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="getting-started.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Getting started
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="screens.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Screens and state
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="styling.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Layout and styling
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="charts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Charts with Plotters
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="navigation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Navigation and effects
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="devices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Device capabilities
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Native plugins
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="native-plugins.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Native plugins
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#use-a-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      Use a library
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Use a library">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-gets-compiled" class="md-nav__link">
+    <span class="md-ellipsis">
+      What gets compiled
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pick-the-lifetime-of-the-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pick the lifetime of the work
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-a-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      Write a library
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#watch-a-native-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      Watch a native source
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Watch a native source">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#implement-a-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      Implement a provider
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="samples.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sample applications
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="brand.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Brand kit
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="field-catch-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Field Catch support
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="field-catch-privacy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Field Catch privacy policy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="field-catch-eula.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Field Catch player terms
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#use-a-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      Use a library
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Use a library">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-gets-compiled" class="md-nav__link">
+    <span class="md-ellipsis">
+      What gets compiled
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pick-the-lifetime-of-the-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pick the lifetime of the work
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-a-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      Write a library
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#watch-a-native-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      Watch a native source
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Watch a native source">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#implement-a-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      Implement a provider
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+  
+    <nav class="erosion-compact-nav" aria-label="Site navigation">
+      <ul>
+        
+          <li>
+            
+              <a href="index.html">Home</a>
+            
+          </li>
+        
+          <li>
+            
+              <strong>Documentation</strong>
+              <ul>
+          <li>
+            
+              <a href="getting-started.html">Getting started</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="screens.html">Screens and state</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="styling.html">Layout and styling</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="charts.html">Charts with Plotters</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="navigation.html">Navigation and effects</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="devices.html">Device capabilities</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="native-plugins.html" aria-current="page">Native plugins</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="samples.html">Sample applications</a>
+            
+          </li>
+        </ul>
+            
+          </li>
+        
+          <li>
+            
+              <a href="brand.html">Brand kit</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="field-catch-support.html">Field Catch support</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="field-catch-privacy.html">Field Catch privacy policy</a>
+            
+          </li>
+        
+          <li>
+            
+              <a href="field-catch-eula.html">Field Catch player terms</a>
+            
+          </li>
+        
+      </ul>
+    </nav>
+  
+
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="native-plugins">Native plugins<a class="headerlink" href="#native-plugins" title="Permanent link">&para;</a></h1>
+<p>A native capability library adds an operation to a generated app. The app calls a Rust function and receives a result through its ordinary update loop. The library supplies the Java and Swift implementations. <strong>Controls Gallery → Device utilities → Choose a contact</strong> uses this path to display the name of one selected contact.</p>
+<h2 id="use-a-library">Use a library<a class="headerlink" href="#use-a-library" title="Permanent link">&para;</a></h2>
+<p>In your app’s <code>Cargo.toml</code>, add the plugin under the existing dependencies table. Copy the Git URL and revision from your app’s <code>erosion-ui</code> entry for the two libraries shipped in the Erosion repository. List each plugin you want to compile under the app package’s metadata. Run <code>cargo check</code> to resolve the added dependency, then commit both <code>Cargo.toml</code> and <code>Cargo.lock</code>. Teammates can build with the usual locked scripts.</p>
+<div class="highlight"><pre><span></span><code><span class="k">[dependencies]</span>
+<span class="n">erosion-contact-picker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/fwaris/erosion"</span><span class="p">,</span><span class="w"> </span><span class="n">rev</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"&lt;same revision as erosion-ui&gt;"</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">[package.metadata.erosion]</span>
+<span class="n">plugins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"erosion-contact-picker"</span><span class="p">]</span>
+</code></pre></div>
+<p>On a button press, allocate a request ID, record the owner in your model and queue <code>erosion_contact_picker::pick_contact(id)</code> in your app’s effects. On <code>HostEvent::CapabilityResult { id, outcome }</code>, look up the pending request. Call <code>erosion_contact_picker::result(outcome)</code> to get a display name or a typed <code>PickError</code>. Return <code>Effect::CancelCapability { id }</code> if the owner leaves and no longer needs the result. Clear attachment-owned pending UI on detach. A new request may reuse an old local ID; Erosion retires its previous native ID.</p>
+<p>Run the app’s usual Android or iOS script. In an older generated app, update the framework revision and include the generated sources in the native projects: Android’s app source set needs <code>../../build/android/jni/plugins</code> (relative to the app module) and the XcodeGen app target needs <code>generated/App-plugins</code>. The pinned native build helpers generate both directories. The Rust build helper reads Cargo metadata and generates the platform registry.</p>
+<h3 id="what-gets-compiled">What gets compiled<a class="headerlink" href="#what-gets-compiled" title="Permanent link">&para;</a></h3>
+<p>The Cargo dependency gives your Rust code access to the library. The metadata entry tells the mobile build to include its native implementation. Here is what happens when you run the generated app’s Android or iOS launcher:</p>
+<ol>
+<li>The Rust build helper reads the locked Cargo dependency graph, finds your app’s plugin list, and looks up each direct dependency’s manifest.</li>
+<li>It stages the declared platform sources under the plugin ID and writes a registry that associates each runtime ID with its native entry type. Gradle compiles the Java sources into the Android app. Xcode compiles the Swift sources into the iOS app target. The generator is only needed when you create an app.</li>
+<li>When the app requests a capability, the host looks up that ID and invokes the registered handler. The response goes back to the Rust app instance that made the request.</li>
+</ol>
+<p>A Java filename can appear in two libraries when the classes have distinct fully qualified names. Give Swift files distinct basenames and Swift types distinct names across the app target. The staging directories keep source files separate on disk, but both libraries compile into the same Swift module.</p>
+<h3 id="pick-the-lifetime-of-the-work">Pick the lifetime of the work<a class="headerlink" href="#pick-the-lifetime-of-the-work" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Where the input comes from</th>
+<th>Example</th>
+<th>What the app keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A single native interaction</td>
+<td>Choose one contact</td>
+<td>A pending request ID and the feature that should receive the result</td>
+</tr>
+<tr>
+<td>An OS observer</td>
+<td>Watch battery status</td>
+<td>A subscription handle that the owner can cancel</td>
+</tr>
+<tr>
+<td>A Rust worker</td>
+<td>Generate Live Monitor quotes</td>
+<td>An app sender for the worker and a way to stop the worker</td>
+</tr>
+</tbody>
+</table>
+<p>The contact picker below uses the request-ID API. A library implementing <code>NativeOperation</code> can instead offer a typed one-shot through <code>Commands::perform</code>. For repeated readings, follow <a href="#watch-a-native-source">Watch a native source</a>.</p>
+<h2 id="write-a-library">Write a library<a class="headerlink" href="#write-a-library" title="Permanent link">&para;</a></h2>
+<p>Keep the Rust wrapper, Java sources, and Swift sources in the Cargo package. Declare them in the package manifest. The app lists the Cargo package name; the plugin ID identifies requests at runtime.</p>
+<div class="highlight"><pre><span></span><code><span class="k">[package.metadata.erosion.plugin]</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"dev.example.notes"</span>
+<span class="n">android</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sources</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"android"</span><span class="p">,</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"dev.example.notes.Notes"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">ios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sources</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"ios"</span><span class="p">,</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"NotesPlugin"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>The Rust wrapper builds an <code>Operation::Plugin { library, method, payload }</code> and decodes <code>Outcome::Plugin { payload }</code> into a domain type. Validate the payload and map standard cancellation, denial, busy, unavailable, and failure outcomes for callers.</li>
+<li>Android’s entry class implements <code>NativePlugins.Handler</code> with a public no-argument constructor. It receives the activity, method, payload and a per-request call object. Use <code>call.launch</code> for an activity result, <code>call.succeed</code> for a JSON value and <code>call.end</code> for a terminal status. Use <code>call.requestPermissions</code> when a runtime grant is required; its callback receives the Android permissions and grant results. Register any extra teardown with <code>call.onCancel</code>.</li>
+<li>An iOS entry implements <code>NativePlugin</code> in the app target. It receives a presenting controller and a completion closure and returns a cleanup closure. Retain delegates until completion or cancellation. Return a dictionary such as <code>["status":"plugin", "payload":name]</code>. Both hosts run handlers on the UI thread; marshal background completions back to that thread.</li>
+<li>The host builds a registry per attachment. Erosion correlates one terminal result with its request even when the route changes. Cancellation or host replacement retires that request. The app decides which model or visit still owns the result.</li>
+<li>The helper reads the locked dependency graph and includes sources for explicitly enabled direct library dependencies. Put each platform's sources inside the package. Give Swift entry types and filenames distinct names across libraries since they compile into the app module. This first version packages source files. If a library needs another SDK, resources, signing entitlements, or a privacy description, document the native project changes for its consumer.</li>
+</ul>
+<p>The contact picker uses Android’s contact-selection intent and iOS’s system contact picker. Its output is one display name; it requests no address-book-wide permission. An operation that needs broader access must handle the platform authorization flow, and the app owns its permission declarations and purpose text. <a href="https://github.com/fwaris/erosion/tree/main/plugins/contact-picker">Contact picker implementation</a></p>
+<h2 id="watch-a-native-source">Watch a native source<a class="headerlink" href="#watch-a-native-source" title="Permanent link">&para;</a></h2>
+<p>In Gallery, open <strong>Device utilities → Battery monitor → Start</strong>. Connect a charger while the exhibit is open to see the charging state change. <strong>Stop</strong> retires just that watch. The Gallery also cancels when you leave the exhibit. An app-wide indicator can keep its handle in a longer-lived model and continue across navigation. <a href="https://github.com/fwaris/erosion/tree/main/plugins/battery-monitor">Battery monitor source</a></p>
+<p>Use a subscription when an operating system or native SDK supplies several replies to one request. The battery library publishes an initial reading and listens for changes until its owner stops it. Add <code>erosion-battery-monitor</code> as a direct Cargo dependency at the same revision as Erosion and include its name in <code>package.metadata.erosion.plugins</code>. Both native registrations come from the crate. The built-in <code>WatchLocation</code> uses the same Rust interface and the app’s existing location declarations.</p>
+<p>Store a <code>Commands&lt;Msg&gt;</code> in the app and return <code>Some(&amp;mut self.commands)</code> from <code>ErosionApp::commands</code>. In the update handler, the feature can then own one watch:</p>
+<div class="highlight"><pre><span></span><code><span class="n">Msg</span><span class="p">::</span><span class="n">Start</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">watch</span><span class="p">.</span><span class="n">is_none</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="bp">self</span><span class="p">.</span><span class="n">watch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">commands</span><span class="p">.</span><span class="n">subscribe</span><span class="p">(</span><span class="n">WatchBattery</span><span class="p">,</span><span class="w"> </span><span class="n">Msg</span><span class="p">::</span><span class="n">Battery</span><span class="p">));</span>
+<span class="p">}</span>
+<span class="n">Msg</span><span class="p">::</span><span class="n">Stop</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">watch</span><span class="p">.</span><span class="n">take</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">commands</span><span class="p">.</span><span class="n">cancel</span><span class="p">(</span><span class="n">handle</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Declare <code>Msg::Battery(StreamEvent&lt;BatteryReading, String&gt;)</code>. A <code>Next(reading)</code> carries the current percentage and charging state. Both can be unknown. On <code>Finished</code> or <code>Failed(error)</code>, clear the handle. Permission denial comes through the source’s error type. Erosion reports an unavailable provider, a malformed payload, or overflow as distinct framework errors. For a single result, <code>commands.perform(ReadClipboard, Msg::Pasted)</code> stores a completion that can run once.</p>
+<p>Each call has its own handle, even when two screens observe the same sensor. A route change keeps the watch alive. Gallery explicitly cancels its battery watch on Back. An app-wide indicator can retain its handle across navigation. Cancellation discards queued readings without sending another message. Detach retires all handles. Clear the model’s handles in <code>on_detach</code> and store any intent to restart separately from the attachment. The operating system determines when a background provider can run.</p>
+<h3 id="implement-a-provider">Implement a provider<a class="headerlink" href="#implement-a-provider" title="Permanent link">&para;</a></h3>
+<p>Implement <code>NativeSubscription</code> in the plugin crate. Set <code>Item</code>, <code>Error</code>, the delivery policy, and the native source descriptor. The default decoders deserialize JSON into the two domain types. Override <code>decode_item</code> or <code>decode_error</code> when the SDK uses a different representation or values need validation. The package metadata uses the same registration as a one-shot plugin.</p>
+<p>On Android implement <code>NativeStreams.Provider.subscribe</code>. On iOS implement <code>NativeSubscriptionPlugin.subscribe</code>. Register the OS callback, pass JSON-compatible values to the per-invocation sink with <code>emit</code>, and return a cleanup action that unregisters the listener. A provider may emit its first reading before returning. Use <code>finish()</code> for normal completion or <code>fail(error)</code> for a source failure. The sink accepts calls from SDK threads. Providers that share an OS observer must keep it running until the last subscriber leaves.</p>
+<p>Choose <code>Policy::Latest</code> for state such as charge level. A newer pending reading replaces the previous one. Choose <code>Policy::Ordered</code> for distinct events. Each invocation buffers 128 pending items. If that buffer fills and another item arrives, the host stops the provider, delivers the 128 accepted items, then sends <code>Failed(Overflow)</code>. A separate terminal slot preserves completion under load. Each ready source delivers up to eight frames per main-loop turn so another observer or a UI action can run.</p>
+<p>For work your app starts in Rust, such as the Gallery quote simulator, give the worker an <code>AppSender&lt;Msg&gt;</code>. Use native subscriptions when the host must register and release an operating-system or SDK observer. <a href="navigation.html#receive-messages-from-background-work">Background worker walkthrough</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": ".", "features": ["navigation.sections", "content.code.copy"], "search": "assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  </body>
+</html>
