@@ -324,6 +324,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#add-a-decrement-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      Add a Decrement button
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#what-lives-in-the-new-repository" class="md-nav__link">
     <span class="md-ellipsis">
       What lives in the new repository?
@@ -689,6 +698,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#add-a-decrement-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      Add a Decrement button
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#what-lives-in-the-new-repository" class="md-nav__link">
     <span class="md-ellipsis">
       What lives in the new repository?
@@ -855,6 +873,22 @@ cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span
 </code></pre></div>
 <p>With an Android device connected, run <code>./scripts/run-android.ps1</code> in PowerShell on Windows or <code>bash scripts/run-android.sh</code> on a Mac. With an iPhone simulator booted, run <code>bash scripts/run-ios.sh</code> on your Mac. Tap <strong>Increment</strong> and the count changes from 0 to 1.</p>
 <p>Open <code>src/lib.rs</code> to change the counter. Add a variant to <code>Msg</code>, handle it in <code>update</code>, and bind a control to it in <code>view</code>. The generated <code>AGENTS.md</code> describes this pattern for contributors and coding agents. Share the repository with its lockfile. Teammates can use its local scripts directly. <a href="screens.html">Screens and state</a></p>
+<h3 id="add-a-decrement-button">Add a Decrement button<a class="headerlink" href="#add-a-decrement-button" title="Permanent link">&para;</a></h3>
+<p>Give the counter a signed integer so it can go below zero. Add a <code>Decrement</code> message, subtract one in <code>update</code>, and put both buttons in a <code>row</code> beneath the count. Tap <strong>Decrement</strong> and then <strong>Increment</strong> to go from 0 to −1 and back. <a href="https://github.com/fwaris/erosion#example-build-a-counter">Complete counter example in the README</a></p>
+<table>
+<thead>
+<tr>
+<th>iOS</th>
+<th>Android</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="assets/counter-ios.webp" width="320" alt="Counter on iOS with Increment and Decrement side by side"></td>
+<td><img src="assets/counter-android.webp" width="320" alt="Counter on Android with Increment and Decrement side by side"></td>
+</tr>
+</tbody>
+</table>
 <h3 id="what-lives-in-the-new-repository">What lives in the new repository?<a class="headerlink" href="#what-lives-in-the-new-repository" title="Permanent link">&para;</a></h3>
 <p>Edit <code>src/lib.rs</code> for behavior, <code>android/app</code> for the Android manifest and resources, and <code>ios/project.yml</code> for the iOS target and signing settings. The launch scripts run a small Rust helper from the framework revision in your lockfile to locate its checkout. That checkout supplies the shared build helpers, Rust bridge, and native renderers. A teammate can clone your app and run either script with the platform tools installed.</p>
 <h2 id="platform-setup">Platform setup<a class="headerlink" href="#platform-setup" title="Permanent link">&para;</a></h2>
