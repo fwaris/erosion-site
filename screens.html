@@ -398,6 +398,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#toolbar-hint-bubbles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Toolbar hint bubbles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#how-a-control-becomes-a-native-view" class="md-nav__link">
     <span class="md-ellipsis">
       How a control becomes a native view
@@ -800,6 +809,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#toolbar-hint-bubbles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Toolbar hint bubbles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#how-a-control-becomes-a-native-view" class="md-nav__link">
     <span class="md-ellipsis">
       How a control becomes a native view
@@ -1080,6 +1098,32 @@
 <span class="w">    </span><span class="p">.</span><span class="n">enabled</span><span class="p">(</span><span class="n">can_call</span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="n">on_press</span><span class="p">(</span><span class="n">Msg</span><span class="p">::</span><span class="n">VideoCall</span><span class="p">);</span>
 </code></pre></div>
+<h3 id="toolbar-hint-bubbles">Toolbar hint bubbles<a class="headerlink" href="#toolbar-hint-bubbles" title="Permanent link">&para;</a></h3>
+<p>Field Catch shows “How to play” beneath the book icon until the player opens the rules. The same Rust declaration works on iPhone and Android.</p>
+<div class="highlight"><pre><span></span><code><span class="n">toolbar_item</span><span class="p">(</span><span class="s">"rules"</span><span class="p">,</span><span class="w"> </span><span class="s">"Game rules"</span><span class="p">,</span><span class="w"> </span><span class="s">"book"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">hint</span><span class="p">((</span><span class="o">!</span><span class="n">model</span><span class="p">.</span><span class="n">rules_opened</span><span class="p">).</span><span class="n">then</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="n">Bubble</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="s">"How to play"</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">.</span><span class="n">on_press</span><span class="p">(</span><span class="n">Msg</span><span class="p">::</span><span class="n">OpenRules</span><span class="p">);</span>
+</code></pre></div>
+<p>Touches pass through the bubble. Only the book handles the press. Field Catch sets <code>rules_opened</code> when it handles <code>Msg::OpenRules</code> and saves that flag. On later launches, <code>.hint(None)</code> leaves the book available without showing the bubble.</p>
+<p>To give an app its own look, define a bubble alongside the view. This one has a dark green body, cream text, and a tail that curves farther to the right than to the left.</p>
+<div class="highlight"><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="n">erosion_ui</span><span class="p">::{</span><span class="n">declarative</span><span class="p">::</span><span class="n">Bubble</span><span class="p">,</span><span class="w"> </span><span class="n">design</span><span class="p">::</span><span class="n">CanvasPath</span><span class="p">};</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">rules_bubble</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Bubble</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Bubble</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">fill</span><span class="p">:</span><span class="w"> </span><span class="s">"#193F30"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">ink</span><span class="p">:</span><span class="w"> </span><span class="s">"#FCF4DC"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">radius</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">        </span><span class="n">tail_height</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">        </span><span class="n">tail</span><span class="p">:</span><span class="w"> </span><span class="nc">CanvasPath</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="w"> </span><span class="mf">0.</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">quad_to</span><span class="p">(</span><span class="mf">2.</span><span class="p">,</span><span class="w"> </span><span class="mf">7.</span><span class="p">,</span><span class="w"> </span><span class="mf">14.</span><span class="p">,</span><span class="w"> </span><span class="mf">13.</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">line_to</span><span class="p">(</span><span class="o">-</span><span class="mf">8.</span><span class="p">,</span><span class="w"> </span><span class="mf">13.</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">quad_to</span><span class="p">(</span><span class="o">-</span><span class="mf">2.</span><span class="p">,</span><span class="w"> </span><span class="mf">6.</span><span class="p">,</span><span class="w"> </span><span class="mf">0.</span><span class="p">,</span><span class="w"> </span><span class="mf">0.</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">close</span><span class="p">(),</span>
+<span class="w">        </span><span class="o">..</span><span class="n">Bubble</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="s">"How to play"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Use <code>.hint((!model.rules_opened).then(rules_bubble))</code> on the toolbar item. The tip at <code>(0, 0)</code> lines up with the icon’s center. Positive y runs down toward the label. With <code>tail_height: 12</code>, the base at y = 13 overlaps the rounded body by one logical unit. The label keeps its default padding unless you set <code>horizontal_padding</code> or <code>vertical_padding</code>. Android and iOS measure the label and position the bubble using the actual button bounds.</p>
 <h3 id="how-a-control-becomes-a-native-view">How a control becomes a native view<a class="headerlink" href="#how-a-control-becomes-a-native-view" title="Permanent link">&para;</a></h3>
 <p>A <code>Control</code> describes what to render. For a map, that includes pins and overlays. A pin can have a glyph, and a circle overlay carries its center, color, and radius in metres. For a button, the control holds its label and optional icon.</p>
 <p>A <code>Node</code> places one control in the screen tree and gives it a stable key, styling, and accessibility information. A typed builder such as <code>button(...)</code> lets you bind a Rust message alongside that node. Erosion keeps the binding in Rust and sends the screen description to the phone. When the phone reports a press, the adapter uses the key to find the message.</p>
