@@ -2,58 +2,70 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://fwaris.github.io/erosion-site/index.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/brand.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/charts.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/devices.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://fwaris.github.io/erosion-site/field-catch-android-license.html</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://fwaris.github.io/erosion-site/field-catch-android-privacy.html</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://fwaris.github.io/erosion-site/field-catch-android-terms.html</loc>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/field-catch-eula.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/field-catch-privacy.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/field-catch-support.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/getting-started.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/native-plugins.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/navigation.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/plugin-controls.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/samples.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/screens.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://fwaris.github.io/erosion-site/styling.html</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
 </urlset>
